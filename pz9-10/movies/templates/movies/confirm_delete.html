@@ -1,0 +1,27 @@
+{% extends 'movies/base.html' %}
+
+{% block title %}Удаление{% endblock %}
+{% block heading %}Удаление фильма{% endblock %}
+
+{% block content %}
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-danger shadow-lg">
+                <div class="card-body p-5 text-center">
+                    <i class="bi bi-exclamation-triangle text-danger display-1 mb-4"></i>
+                    <h3 class="mb-3">Вы уверены?</h3>
+                    <p class="lead text-muted mb-4">
+                        Вы собираетесь удалить <strong>"{{ object.title }}"</strong>.
+                        Это действие необратимо и удалит все связанные сеансы и билеты.
+                    </p>
+
+                    <form method="post" class="d-flex justify-content-center gap-3">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-danger px-4">Да, удалить</button>
+                        <a href="{% url 'movies:movie_detail' object.pk %}" class="btn btn-outline-secondary px-4">Отмена</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
